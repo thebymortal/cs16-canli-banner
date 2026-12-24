@@ -1,0 +1,30 @@
+name: Banner Guncelle
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Discord Banner Yenile
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          MESSAGE_ID: ${{ secrets.MESSAGE_ID }}
+        run: |
+          TIMESTAMP=$(date +%s)
+          curl -X PATCH "$WEBHOOK_URL/messages/$MESSAGE_ID" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "content": "",
+              "embeds": [{
+                "title": "DP Zombie Escape — Canlı Sunucu Durumu",
+                "url": "https://darkprofessional.com/tr/cs16/zombie-escape",
+                "color": 15158332,
+                "image": {
+                  "url": "https://darkprofessional.com'"$TIMESTAMP"'"
+                }
+              }]
+            }'
